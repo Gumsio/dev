@@ -1,0 +1,49 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{enumitem}
+
+% Adjust margins for better readability
+\geometry{top=1in, bottom=1in, left=1in, right=1in}
+
+\title{Notes On an Algorithm For MSPL Problem}
+\author{Jakub Gumiński, 159675}
+\date{17.01.2026}
+
+\begin{document}
+	
+	\maketitle
+	
+	\section*{Overview}
+	This algorithm uses a reinforcement-learning-like approach. The graph and an array of edge scores are initialized with the set of inputted weights. The starting weights are used to calculate the initial distance to be optimized. The array of scores is subsequently used for optimizing the weights on edges.
+	
+	\section*{Algorithm Steps}
+	The main part of the algorithm is a loop running until the end of the given time limit. It consists of the following steps:
+	
+	\begin{enumerate}
+		\item \textbf{Assigning weights with random perturbations:} 
+		Random perturbations are applied to the edge scores, and the array of scores is then sorted. These perturbations are in the range:
+		\[
+		[-m \cdot \sigma_\text{noise}, +m \cdot \sigma_\text{noise}]
+		\]
+		where $m$ is the number of edges and $\sigma_\text{noise}$ is a noise variance parameter. In a number of tests, I found that the best value for this parameter is $0.2$. Adding this randomness allows the algorithm to explore a wider part of the solution landscape and potentially escape local optima. After the array of scores is sorted, new weights are assigned in the order of scores (i.e., the bigger the score, the bigger the weight).
+		
+		\item \textbf{Evaluation:} 
+		The new array of weights is evaluated using Dijkstra's algorithm, which returns the shortest distance from the source to the destination and an array of edges used in the shortest path (used later for optimization). If the new distance is greater than the previous best, it is saved; otherwise, it is discarded.
+		
+		\item \textbf{Reinforcement:} 
+		Additional scores are added to the edges present in the shortest path found by Dijkstra. This is the part resembling the reinforcement learning metaheuristic. The additional score is calculated as:
+		\[
+		m \cdot \mathcal{L}
+		\]
+		where $m$ is the number of edges in the graph and $\mathcal{L}$ is a learning rate parameter. In a number of tests, I found that the best value for this parameter is $10$.
+		
+		\item \textbf{Decay:} 
+		The last step is a decay of scores, which occurs every $\mathcal{T}_\text{decay}$ iterations. From every score, $(1 - \mathcal{D}) \times 100\%$ of its value is subtracted, where $\mathcal{D}$ is a decay rate. In a number of tests, I found that the best value for $\mathcal{T}_\text{decay}$ is $100$ and for $\mathcal{D}$ is $0.975$. This allows the algorithm to explore more solutions as it weakens the scores of stronger edges more than those currently recognized as less influential.
+	\end{enumerate}
+	
+	\section*{Note on AI Usage}
+	I used AI to generate the \LaTeX{} version of this note but not the content. The algorithm is designed solely by me. The only AI intervention in this algorithm was the idea of using decay on scores. I did not think about it initially, and to my surprise, it boosted the score on Optilio by a couple of points.
+	
+\end{document}

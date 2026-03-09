@@ -1,0 +1,11 @@
+This algorithm uses reinforcement-learning-like approach. The graph and an array of edge scores are initialized with set of inputed weights. Starting weights are used to calculate initial distance to be optimized. The array of scores is later used for optimizing the weights on edges. The main part of my algorithm is a loop running until the end of given time that consists of:
+
+1) There are applied random perturbations to edge scores and then the array of scores is sorted. Those perturbations are in range (-m * NOISE_VARIANCE, +m * NOISE_VARIANCE), where m is the number of edges and NOISE_VARIANCE is a parameter. In number of test I found that the best value for this parameter is 0.2. Adding this randomness to the algorithm allows it to explore wider part of solution landscape and potentialy escape local optimums. After the array of scores is sorted, new weights are assigned in the order of scores (e.i. the bigger the score the bigger the weight). 
+
+2) New array of weights is evaluated with Dijkstra algorithm that returns shortest distance from source to destination and an array of edges used in the shortest path (used later for optimization). If the new distance is greater from the previous best, it is saved and discarded otherwise.
+
+3) To the edges present in the shortest path found by Dijkstra there are added additional scores. This is the part resembling the reinforcement learning metaheuristic. The additional score is calculated as m * LEARNING_RATE, where m is the number of edges in the graph and LEARNING_RATE is a parameter. In number of tests I found that the best value for this parameter is 10.
+
+4) Last step is a decay of scores. It happens every DECAY_ITERATION_COUNTER of iterations. From every score there is subtracted (1 - DECAY_RATE) * 100% of their value. In number of tests I found that the best value for DECAY_ITERATION_COUNTER is 100 and for DECAY_RATE is 0.975. This allows the algorithm to explore more solutions as it weakens scores of stronger edges more than those that are currently recognised as less influential.
+
+I used AI to generate LATEX version of this note but not the content. The algorithm is designed solely by me. The only AI ingerention in this algorithm was an idea of using decay on scores. I didn't think about it and to my suprise it boosted the score on optilio by a couple of percent.

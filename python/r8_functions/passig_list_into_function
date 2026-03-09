@@ -1,0 +1,22 @@
+def greet_users(names):
+    "prints simple greetings to each user in a list"
+    for name in names:
+        msg = f"Hello {name.title()}"
+        print(msg)
+
+users = ["John", "Mati", "Borys"]
+greet_users(users)
+
+
+def user_verification(unverified_users, verified_users):
+    """prints information about ongoing verification process,
+    after that moves user from unverified to verified"""
+    while unverified_users:
+        current_user = unverified_users.pop()
+        print(f"Verifing {current_user}...")
+        verified_users.append(current_user)
+
+new_users = ['Marcin', 'Monika', 'Maciek']
+users = []
+
+user_verification(new_users, users) 

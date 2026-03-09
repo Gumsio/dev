@@ -1,0 +1,20 @@
+ (define (problem five-blocks)
+	(:domain world-of-blocks)
+	(:objects a b c d e)
+	(:init
+		(on-floor a)
+		(on-top b a)
+		(on-top c b)
+		(clear c)
+		(on-floor d)
+		(on-top e d)
+		(clear e)
+		(free-arm)
+	)
+	(:goal
+		(and
+			(on-top d b)
+			(clear d)
+		)
+	)
+)
